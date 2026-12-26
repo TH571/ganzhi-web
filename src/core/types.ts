@@ -103,6 +103,8 @@ export interface Profile {
   name: string;
   birth: BirthInput;
   createdAt: number;
+  /** 最后修改时间（用于多端合并，新的覆盖旧的） */
+  updatedAt?: number;
   note?: string;
 }
 

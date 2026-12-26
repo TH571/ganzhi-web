@@ -7,12 +7,13 @@ import { ChartView } from './ChartView';
 import { PickDayView } from './PickDayView';
 import { SetupSheet } from './SetupSheet';
 import { ProfileSwitcher } from './ProfileSwitcher';
+import { AuthSheet } from './AuthSheet';
 import { LuckPhasePage, MonthTrendPage } from './PushPages';
 import { TopBar } from './common';
 import { monthDay, weekday } from '../format';
 
 type Page = { type: 'day'; noon: number } | { type: 'luck'; index: number } | { type: 'month'; year: number };
-type SheetState = { type: 'setup'; mode: 'new' | 'edit' } | { type: 'profiles' } | null;
+type SheetState = { type: 'setup'; mode: 'new' | 'edit' } | { type: 'profiles' } | { type: 'auth'; from?: 'profiles' } | null;
 
 function DayDetailPage({ model, initialNoon, onBack }: { model: ReturnType<typeof useGanzhiModel>; initialNoon: number; onBack: () => void }) {
   const [noon, setNoon] = useState(initialNoon);
@@ -116,7 +117,7 @@ export function App() {
       content = null;
     }
   } else if (tab === 0) {
-    content = <TodayView model={model} onOpenDay={openDay} onOpenSetup={openSetup} onOpenProfiles={() => setSheet({ type: 'profiles' })} onToggleTheme={toggleTheme} />;
+    content = <TodayView model={model} onOpenDay={openDay} onOpenSetup={openSetup} onOpenProfiles={() => setSheet({ type: 'profiles' })} onOpenAuth={() => setSheet({ type: 'auth' })} onToggleTheme={toggleTheme} />;
   } else if (tab === 1) {
     content = (
       <ChartView model={model}
@@ -148,7 +149,11 @@ export function App() {
           onClose={() => setSheet(null)}
           onNew={() => setSheet({ type: 'setup', mode: 'new' })}
           onEdit={() => setSheet({ type: 'setup', mode: 'edit' })}
+          onOpenAuth={() => setSheet({ type: 'auth', from: 'profiles' })}
         />
+      )}
+      {sheet?.type === 'auth' && (
+        <AuthSheet model={model} onClose={() => setSheet(sheet.from === 'profiles' ? { type: 'profiles' } : null)} />
       )}
     </div>
   );

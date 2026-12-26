@@ -6,11 +6,12 @@ import { DayReportSections } from './DayReportSections';
 import { TopBar } from './common';
 import { monthDay, monthDayCN, pad2, weekday } from '../format';
 
-export function TodayView({ model, onOpenDay, onOpenSetup, onOpenProfiles, onToggleTheme }: {
+export function TodayView({ model, onOpenDay, onOpenSetup, onOpenProfiles, onOpenAuth, onToggleTheme }: {
   model: GanzhiModel;
   onOpenDay: (noon: number) => void;
   onOpenSetup: (mode: 'new' | 'edit') => void;
   onOpenProfiles: () => void;
+  onOpenAuth: () => void;
   onToggleTheme: () => void;
 }) {
   const [dayOffset, setDayOffset] = useState(0);
@@ -90,8 +91,11 @@ export function TodayView({ model, onOpenDay, onOpenSetup, onOpenProfiles, onTog
             <div className="empty">
               <div className="big">☯</div>
               <h3>先录入生辰，才有今日的报告</h3>
-              <p>只需要一次。之后每天都能看到今日的干支与十神。</p>
+              <p>只需要一次。登录账号后档案会自动保存，换设备或清缓存也不用重新录入。</p>
               <button className="btn primary" onClick={() => onOpenSetup('new')}>录入生辰</button>
+              {!model.auth.email && (
+                <button className="btn ghost" style={{ border: 'none', color: 'var(--cinnabar)' }} onClick={onOpenAuth}>已有账号？登录恢复档案</button>
+              )}
             </div>
           </div>
         ) : report ? (
